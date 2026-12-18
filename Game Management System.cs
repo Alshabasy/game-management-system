@@ -1,32 +1,3 @@
-/*
-# 🎮 Game Management System :
-الفكرة: نظام لإدارة اللاعبين والشخصيات.
-- Classes:
-Character
-    Warrior
-    Mage
-    Archer
-    Player
-    Game
-- Inheritance:
-    Copy code
-    Text
-    Character
-     ├── Warrior
-     ├── Mage
-     └── Archer
-- Polymorphism:
-    Copy code
-    Csharp
-    Attack()
-كل Character له طريقة Attack مختلفة.
-- Interface:
-    Copy code
-    Csharp
-    ISpecialAbility
-*/
-
-
 using System;
 using System.Collections.Generic;
 
@@ -44,7 +15,7 @@ namespace GameManagement
         private string name;
         private int level;
 
-        // Encapsulation: properties with validation
+        // Encapsulation
         public string Name
         {
             get { return name; }
@@ -60,7 +31,6 @@ namespace GameManagement
         public int Health { get; protected set; }
         public bool IsAlive { get { return Health > 0; } }
 
-        // Constructor chaining: this(...) calls the other constructor
         protected Character(string name) : this(name, 100, 1) { }
 
         protected Character(string name, int health, int level)
@@ -204,7 +174,7 @@ namespace GameManagement
 
         public Player(string name) { Name = name; }
 
-        // Aggregation: Player holds Characters, but they are created outside it
+        // Aggregation
         public void AddCharacter(Character c) { characters.Add(c); }
         public bool RemoveCharacter(Character c) { return characters.Remove(c); }
 
@@ -219,7 +189,7 @@ namespace GameManagement
     // ---------- Game (menu + CRUD + battle) ----------
     public class Game
     {
-        // Composition: Game creates and owns its players list (and Random)
+        // Composition
         private List<Player> players = new List<Player>();
         private Random rnd = new Random();
 
@@ -322,7 +292,7 @@ namespace GameManagement
             string name = ReadName("Character name: ");
             if (name == null) { Console.WriteLine("Name cannot be empty."); return; }
 
-            // Polymorphism: all stored as Character
+            // Polymorphism
             Character c;
             switch (type)
             {
@@ -421,7 +391,6 @@ namespace GameManagement
             Console.WriteLine($"\n{winner.Name} wins! (+10 score to {winnerOwner.Name})");
         }
 
-        // 30% chance to use the special ability if the character has one
         private void Fight(Character attacker, Character target)
         {
             ISpecialAbility special = attacker as ISpecialAbility;
